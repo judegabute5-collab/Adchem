@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Advanced Chemistry Quiz - 50 Questions</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;max-width:900px;margin:24px auto;padding:0 16px;color:#111}
+    h1{font-size:1.5rem;margin:8px 0 18px}
+    form{display:block}
+    fieldset{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px}
+    legend{font-weight:600}
+    .option{display:block;margin:6px 0}
+    button{background:#0b5fff;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+    .result{margin-top:16px;padding:12px;border-radius:8px;border:1px solid #ccc}
+    .correct{color:green}
+    .wrong{color:red}
+    .summary{font-weight:600}
+  </style>
+</head>
+<body>
+  <h1>Advanced Chemistry Quiz</h1>
+  <p>50 multiple choice questions. Pick one answer per question. Click Submit to grade.</p>
+
+  <form id="quizForm">
+
+    <!-- Questions generated here -->
+
+  </form>
+
+  <div id="output" class="result" aria-live="polite" hidden></div>
+
+  <script>
+    const questions = [
+      {q: "Which state of matter has a fixed shape and volume?", a:["Liquid","Solid","Gas","Plasma"], key:1},
+      {q: "Matter that adapts to the shape of its container but keeps its volume is a", a:["Solid","Gas","Liquid","Plasma"], key:2},
+      {q: "Which state of matter is composed of ions and electrons?", a:["Gas","Liquid","Plasma","Solid"], key:2},
+      {q: "A mixture where you can see the components is called", a:["Homogeneous","Heterogeneous","Compound","Solution"], key:1},
+      {q: "Which is a pure substance?", a:["Air","Salt","Salad","Steel"], key:1},
+      {q: "Which property depends on the amount of matter?", a:["Density","Color","Mass","Boiling point"], key:2},
+      {q: "Boiling point is an example of", a:["Extensive property","Intensive property","Chemical property","Physical change"], key:1},
+      {q: "The ability of a substance to burn is a", a:["Chemical property","Physical property","Extensive property","Intensive property"], key:0},
+      {q: "Filtration separates mixtures based on", a:["Density","Solubility","Particle size","Boiling point"], key:2},
+      {q: "Distillation separates liquids based on", a:["Density","Boiling point","Solubility","Color"], key:1},
+      {q: "Centrifugation separates substances using", a:["Heat","Magnetism","Centripetal force","Evaporation"], key:2},
+      {q: "Flotation works based on", a:["Solubility","Density","Color","Temperature"], key:1},
+      {q: "Chromatography separates mixtures based on", a:["Absorption","Solubility","Density","Boiling point"], key:0},
+      {q: "The law stating that mass is conserved in a chemical reaction is", a:["Law of Definite Proportion","Law of Multiple Proportions","Law of Conservation of Mass","Law of Composition"], key:2},
+      {q: "The law stating that a compound always has the same ratio of elements is", a:["Law of Multiple Proportions","Law of Definite Composition","Law of Conservation of Mass","Law of Constant Change"], key:1},
+      {q: "The law of multiple proportions was proposed by", a:["Dalton","Thomson","Rutherford","Bohr"], key:0},
+      {q: "Who believed that matter was made of four elements: air, water, fire, earth?", a:["Democritus","Empedocles","Aristotle","Leucippus"], key:1},
+      {q: "Who discovered the electron?", a:["Rutherford","Thomson","Bohr","Chadwick"], key:1},
+      {q: "What device did Thomson use to discover the electron?", a:["Gold foil","Crookes tube","Spectroscope","Electroscope"], key:1},
+      {q: "Who discovered the proton?", a:["Chadwick","Goldstein","Rutherford","Thomson"], key:1},
+      {q: "Who discovered radioactivity?", a:["Curie","Rutherford","Becquerel","Bohr"], key:2},
+      {q: "Rutherford’s gold foil experiment showed that", a:["Atoms are solid spheres","Atoms have empty space","Electrons move in shells","Protons are negatively charged"], key:1},
+      {q: "Who discovered the neutron?", a:["Bohr","Thomson","Chadwick","Rutherford"], key:2},
+      {q: "The charge of a proton is", a:["-1","0","+1","+2"], key:2},
+      {q: "The charge of an electron is", a:["+1","-1","0","+2"], key:1},
+      {q: "Rutherford’s model failed to explain", a:["Atomic nucleus","Atomic size","Chemical properties","Positive charge"], key:2},
+      {q: "Bohr stated that electrons move in", a:["Random paths","Defined orbits","Zigzag lines","Straight lines"], key:1},
+      {q: "Quantum number (n) represents", a:["Shape","Orientation","Spin","Energy level"], key:3},
+      {q: "Quantum number (l) represents", a:["Shape","Orientation","Spin","Charge"], key:0},
+      {q: "According to the Aufbau principle, electrons fill", a:["Highest energy orbitals first","Lowest energy orbitals first","Random orbitals","Same spin orbitals"], key:1},
+      {q: "Pauli’s exclusion principle states", a:["Electrons have the same spin","Each orbital holds two electrons with opposite spins","Electrons repel each other","All orbitals are equal"], key:1},
+      {q: "Hund’s rule states", a:["Orbitals fill singly before pairing","Orbitals fill randomly","Orbitals fill from top to bottom","All orbitals are full"], key:0},
+      {q: "The first modern periodic table was created by", a:["Dobereiner","Newlands","Mendeleev","Moseley"], key:2},
+      {q: "Who arranged elements by atomic number?", a:["Newlands","Mendeleev","Moseley","Lothar Meyer"], key:2},
+      {q: "The atomic radius increases", a:["Left to right","Top to bottom","Right to left","Randomly"], key:1},
+      {q: "Ionization energy increases", a:["Left to right","Top to bottom","With atomic mass","Randomly"], key:0},
+      {q: "Electronegativity measures", a:["Energy of an atom","Ability to attract electrons","Number of electrons","Density"], key:1},
+      {q: "Metals tend to", a:["Gain electrons","Share electrons","Lose electrons","Split electrons"], key:2},
+      {q: "Nonmetals usually form", a:["Cations","Anions","Molecules","Metals"], key:1},
+      {q: "Electron affinity measures", a:["Energy released when gaining an electron","Energy needed to remove an electron","Energy of orbitals","Atomic mass"], key:0},
+      {q: "Elements in the same group have similar", a:["Atomic numbers","Chemical properties","Atomic masses","Densities"], key:1},
+      {q: "Noble gases are also called", a:["Halogens","Inert gases","Transition metals","Nonmetals"], key:1},
+      {q: "Metals are", a:["Poor conductors","Dull","Good conductors","Brittle"], key:2},
+      {q: "The force that holds atoms together is called", a:["Chemical bond","Physical bond","Ionic force","Atomic pull"], key:0},
+      {q: "According to Lewis, atoms bond to achieve", a:["Octet configuration","Triad rule","Full nucleus","Magnetic balance"], key:0},
+      {q: "An ionic bond is formed by", a:["Sharing electrons","Transferring electrons","Neutralizing atoms","Combining protons"], key:1},
+      {q: "A covalent bond is formed by", a:["Sharing electrons","Transferring electrons","Losing electrons","Gaining protons"], key:0},
+      {q: "Hydrogen does not follow the octet rule because it", a:["Shares two electrons","Can hold only two electrons","Transfers electrons","Has no orbitals"], key:1},
+      {q: "Double bonds share", a:["One pair of electrons","Two pairs of electrons","Three pairs of electrons","Four pairs of electrons"], key:1},
+      {q: "Triple bonds share", a:["Two pairs of electrons","One pair of electrons","Three pairs of electrons","Four pairs of electrons"], key:2}
+    ];
+
+    const form = document.getElementById('quizForm');
+
+    function createQuestion(index, item){
+      const fs = document.createElement('fieldset');
+      const lg = document.createElement('legend');
+      lg.textContent = (index+1) + '. ' + item.q;
+      fs.appendChild(lg);
+
+      item.a.forEach((opt, i) =>{
+        const id = `q${index}_opt${i}`;
+        const label = document.createElement('label');
+        label.className = 'option';
+        label.htmlFor = id;
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'q' + index;
+        input.id = id;
+        input.value = i;
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode('  ' + String.fromCharCode(65+i) + '. ' + opt));
+        fs.appendChild(label);
+      });
+
+      return fs;
+    }
+
+    questions.forEach((q, idx) => form.appendChild(createQuestion(idx, q)));
+
+    const submit = document.createElement('button');
+    submit.type = 'submit';
+    submit.textContent = 'Submit';
+    form.appendChild(submit);
+
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      let score = 0;
+      const total = questions.length;
+      const details = [];
+
+      questions.forEach((q, idx)=>{
+        const sel = form['q'+idx].value;
+        const correct = q.key;
+        const isCorrect = String(correct) === String(sel);
+        if(isCorrect) score++;
+        details.push({idx: idx+1, correct: correct, selected: sel, ok: isCorrect});
+      });
+
+      output.hidden = false;
+      output.innerHTML = '';
+
+      const summary = document.createElement('div');
+      summary.className = 'summary';
+      summary.textContent = `Score: ${score} / ${total}`;
+      output.appendChild(summary);
+
+      const list = document.createElement('div');
+      details.forEach(d=>{
+        const line = document.createElement('div');
+        line.innerHTML = `${d.idx}. ` + (d.ok ? `<span class="correct">Correct</span>` : `<span class="wrong">Wrong</span>`) + `, Selected: ${d.selected === '' ? 'None' : String.fromCharCode(65+Number(d.selected))}` + `, Answer: ${String.fromCharCode(65+d.correct)}`;
+        list.appendChild(line);
+      });
+
+      output.appendChild(list);
+      window.scrollTo({top:output.offsetTop,behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
